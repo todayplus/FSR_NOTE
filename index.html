@@ -103,7 +103,24 @@ button{cursor:pointer}
 .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--ink-3)}
 .search input{width:100%;border:1px solid var(--line-2);background:var(--bg);border-radius:10px;padding:9px 34px 9px 36px;font-size:15px}
 .search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.search .clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;width:26px;height:26px;border-radius:6px;color:var(--ink-3);font-size:18px;line-height:1}
+.search .clear{position:absolute;right:34px;top:50%;transform:translateY(-50%);border:0;background:none;width:26px;height:26px;border-radius:6px;color:var(--ink-3);font-size:18px;line-height:1}
+.search input{padding-right:64px}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.search .qhelp-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:1px solid var(--line-2);background:var(--paper);width:24px;height:24px;border-radius:50%;color:var(--ink-3);font-size:13px;font-weight:700;line-height:1;padding:0}
+.search .qhelp-btn[aria-expanded="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.qhelp{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--ink-2);display:grid;gap:8px}
+.qhelp .qh-t{font-weight:700;color:var(--ink);font-size:13px}
+.qhelp .qh-t small{font-weight:500;color:var(--ink-3);margin-left:4px}
+.qhelp table{border-collapse:collapse;width:100%}
+.qhelp th{text-align:left;font-weight:700;white-space:nowrap;padding:3px 10px 3px 0;vertical-align:top;color:var(--ink-2)}
+.qhelp td{padding:3px 0;line-height:1.7}
+.qhelp code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:0 5px;white-space:nowrap}
+.qhelp .qh-ex{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.qhelp .qh-ex button{border:1px solid var(--line-2);background:var(--paper);border-radius:999px;padding:2px 9px;font-size:12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+.qhelp .qh-ex button:hover{border-color:var(--accent)}
+.qhelp .qh-n{margin:0;color:var(--ink-3);font-size:12px}
+.qexpr{margin:0 8px 6px;padding:6px 9px;border-radius:8px;background:var(--sunk);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:var(--ink-2);word-break:break-all}
+.qexpr b{font-family:var(--font);font-weight:700;color:var(--ink-3);margin-right:6px}
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1px solid var(--line-2);background:var(--bg);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:500;color:var(--ink-2)}
@@ -297,8 +314,22 @@ ol.steps li{margin:3px 0}
         <div class="side-head">
           <div class="search" role="search">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input type="search" id="q" placeholder="상품명·보장·특약 검색  ( / )" aria-label="상품 검색" autocomplete="off" enterkeyhint="search">
+            <input type="search" id="q" placeholder="검색어·검색식 입력  ( / )" aria-label="상품 검색 (검색식 가능)" autocomplete="off" enterkeyhint="search" spellcheck="false">
             <button class="clear" type="button" id="qClear" aria-label="검색어 지우기" hidden>×</button>
+            <button class="qhelp-btn" type="button" id="qHelpBtn" aria-label="검색식 도움말" aria-expanded="false" aria-controls="qHelp">?</button>
+          </div>
+          <div class="qhelp" id="qHelp" hidden>
+            <div class="qh-t">검색식 쓰는 법 <small>KIPRIS 연산자(* + !)도 됩니다</small></div>
+            <table>
+              <tr><th>그리고</th><td><code>암 수술</code> <code>암*수술</code> <code>암 AND 수술</code></td></tr>
+              <tr><th>또는</th><td><code>암+뇌</code> <code>암|뇌</code> <code>암 OR 뇌</code></td></tr>
+              <tr><th>제외</th><td><code>-갱신</code> <code>!갱신</code> <code>NOT 갱신</code></td></tr>
+              <tr><th>묶기</th><td><code>(암+뇌)*진단</code></td></tr>
+              <tr><th>구절</th><td><code>"암 진단비"</code> 띄어쓰기까지 그대로</td></tr>
+              <tr><th>항목</th><td><code>명칭:</code> <code>분류:</code> <code>태그:</code> <code>본문:</code> <code>번호:</code></td></tr>
+            </table>
+            <div class="qh-ex">예시 <button type="button" data-q="(암+뇌)*진단">(암+뇌)*진단</button><button type="button" data-q="명칭:종신 -갱신">명칭:종신 -갱신</button><button type="button" data-q="&quot;납입면제&quot; (연금+저축)">"납입면제" (연금+저축)</button></div>
+            <p class="qh-n">따옴표 없는 낱말은 띄어쓰기를 무시하고 찾습니다(암진단비 = 암 진단비). 우선순위는 NOT → AND → OR이며, 아래 태그를 고르면 그 안에서만 찾습니다.</p>
           </div>
           <div class="chips" id="tagChips" role="group" aria-label="태그로 거르기"></div>
         </div>
@@ -496,30 +527,138 @@ function visibleOrder() {
   if (state.q) return searchIds(state.q).map(r => r.id);
   return ORDER.filter(id => passTags(P[id]));
 }
+/* ---------- 검색식 ----------
+   그리고: 띄어쓰기 · * · & · AND   또는: + · | · OR   제외: -낱말 · ! · NOT
+   묶기: ( )   구절: "…"   항목: 명칭: 분류: 태그: 본문: 번호:
+   우선순위 NOT > AND > OR. 괄호·따옴표가 안 닫혀도 끝에서 닫힌 것으로 봅니다. */
+const Q_FIELDS = { "명칭": "name", "이름": "name", "상품명": "name", "name": "name", "분류": "cat", "카테고리": "cat", "cat": "cat", "태그": "tag", "tag": "tag", "본문": "body", "내용": "body", "body": "body", "text": "body", "번호": "no", "no": "no", "id": "no" };
+const Q_FLABEL = { name: "명칭", cat: "분류", tag: "태그", body: "본문", no: "번호" };
+const Q_WORDOPS = { and: "AND", or: "OR", not: "NOT" };
+const Q_SYM = { "*": "AND", "&": "AND", "+": "OR", "|": "OR", "!": "NOT" };
+const normSp = s => String(s ?? "").toLowerCase().replace(/\s+/g, " ").trim();
+const noSp = s => s.replace(/\s+/g, "");
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+function qTokenize(q) {
+  const toks = []; let i = 0, adv = false;
+  const n = q.length, isQuote = c => c === '"' || c === "“" || c === "”";
+  const stop = c => /\s/.test(c) || c === "(" || c === ")" || isQuote(c) || c in Q_SYM;
+  while (i < n) {
+    const c = q[i];
+    if (/\s/.test(c)) { i++; continue; }
+    if (c === "(" || c === ")") { toks.push({ k: c }); adv = true; i++; continue; }
+    if (c in Q_SYM) { toks.push({ k: Q_SYM[c] }); adv = true; i++; while (q[i] === c) i++; continue; }
+    if (isQuote(c)) {
+      let j = i + 1; while (j < n && !isQuote(q[j])) j++;
+      const v = normSp(q.slice(i + 1, j)); if (v) toks.push({ k: "T", v, ph: true });
+      adv = true; i = j + 1; continue;
+    }
+    let j = i; while (j < n && !stop(q[j])) j++;
+    let w = q.slice(i, j); i = j;
+    if (w[0] === "-" && w.length > 1) { toks.push({ k: "NOT" }); adv = true; w = w.slice(1); }
+    if (Q_WORDOPS[w.toLowerCase()]) { toks.push({ k: Q_WORDOPS[w.toLowerCase()] }); adv = true; continue; }
+    const m = w.match(/^([^:]+)[:：](.*)$/);
+    if (m && Q_FIELDS[m[1].toLowerCase()]) {
+      const f = Q_FIELDS[m[1].toLowerCase()]; adv = true;
+      if (m[2]) toks.push({ k: "T", v: normSp(m[2]), f }); else toks.push({ k: "F", f });
+      continue;
+    }
+    if (w && w !== "-") toks.push({ k: "T", v: normSp(w) });
+  }
+  return { toks, adv };
+}
+function qParse(q) {
+  const { toks, adv } = qTokenize(q); let p = 0;
+  const peek = () => toks[p], is = k => toks[p] && toks[p].k === k;
+  const mk = (t, a) => (a = a.filter(Boolean)).length > 1 ? { t, a } : a[0] || null;
+  function pOr(f) { const a = [pAnd(f)]; while (is("OR")) { p++; a.push(pAnd(f)); } return mk("or", a); }
+  function pAnd(f) { const a = []; while (peek() && !is("OR") && !is(")")) { if (is("AND")) { p++; continue; } a.push(pNot(f)); } return mk("and", a); }
+  function pNot(f) { if (is("NOT")) { p++; const x = pNot(f); return x ? { t: "not", x } : null; } return pPrim(f); }
+  function pPrim(f) {
+    const tk = toks[p++]; if (!tk) return null;
+    if (tk.k === "(") { const x = pOr(f); if (is(")")) p++; return x; }
+    if (tk.k === "F") { if (!peek() || is(")") || is("OR") || is("AND")) return null; return pNot(tk.f); }
+    if (tk.k === "T") return { t: "term", v: tk.v, f: tk.f || f || "any", ph: !!tk.ph };
+    return null;
+  }
+  const parts = [];
+  while (p < toks.length) { parts.push(pOr()); if (is(")")) p++; }
+  const ast = mk("and", parts);
+  const pos = []; (function walk(n, neg) { if (!n) return; if (n.t === "term") { if (!neg) pos.push(n); } else if (n.t === "not") walk(n.x, !neg); else n.a.forEach(x => walk(x, neg)); })(ast, false);
+  return { ast, adv, pos };
+}
+function qShow(n) {
+  if (n.t === "term") return (n.f !== "any" ? Q_FLABEL[n.f] + ":" : "") + (n.ph || /\s/.test(n.v) ? `"${n.v}"` : n.v);
+  if (n.t === "not") return "NOT " + (n.x.t === "term" || n.x.t === "not" ? qShow(n.x) : "(" + qShow(n.x) + ")");
+  return n.a.map(x => x.t === "or" || x.t === "and" ? "(" + qShow(x) + ")" : qShow(x)).join(n.t === "and" ? " AND " : " OR ");
+}
+let IX = null, QC = { q: null };
+function buildIndex() {
+  IX = {};
+  const mk = s => { const v = normSp(s); return { s: v, ns: noSp(v) }; };
+  for (const id of ORDER) {
+    const p = P[id];
+    const tagsTxt = p.tags.flatMap(k => { const t = D.tags.find(x => x.key === k) || {}; return [k, t.label, t.short]; }).filter(Boolean).join(" ");
+    IX[id] = { name: mk(p.name + " " + p.short), cat: mk(p.group + " " + p.sub), tag: mk(tagsTxt), body: mk(D.text[id] || ""), no: id,
+      head: mk([id, p.name, p.short, p.group, p.sub, tagsTxt].join(" ")) };
+  }
+}
+function qHit(ix, n) {
+  if (n.f === "no") return ix.no === (/^\d$/.test(n.v) ? "0" + n.v : n.v);
+  const has = tx => n.ph ? tx.s.includes(n.v) : tx.ns.includes(noSp(n.v));
+  return n.f === "any" ? has(ix.head) || has(ix.body) : has(ix[n.f]);
+}
+function qEval(ix, n) {
+  if (n.t === "term") return qHit(ix, n);
+  if (n.t === "not") return !qEval(ix, n.x);
+  return n.t === "and" ? n.a.every(x => qEval(ix, x)) : n.a.some(x => qEval(ix, x));
+}
+function qScore(ix, pos) {
+  let s = 0;
+  for (const n of pos) {
+    if (n.f === "body") { if (qHit(ix, n)) s += 1; }
+    else if (n.f !== "any") { if (qHit(ix, n)) s += 10; }
+    else if (qHit(ix, { ...n, f: "head" })) s += 10; else if (qHit(ix, { ...n, f: "body" })) s += 1;
+  }
+  return s;
+}
+function compiled(q) { if (QC.q !== q) QC = { q, ...qParse(q) }; return QC; }
 function searchIds(q) {
-  const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const { ast, pos } = compiled(q); if (!ast) return [];
+  if (!IX) buildIndex();
   const out = [];
   for (const id of ORDER) {
     const p = P[id]; if (!passTags(p)) continue;
-    const head = (id + " " + p.name + " " + p.short + " " + p.group + " " + p.sub + " " + p.tags.map(tagLabel).join(" ")).toLowerCase();
-    const body = D.text[id].toLowerCase();
-    let score = 0, ok = true;
-    for (const t of terms) { if (head.includes(t)) score += 10; else if (body.includes(t)) score += 1; else { ok = false; break; } }
-    if (ok) out.push({ id, score });
+    if (qEval(IX[id], ast)) out.push({ id, score: qScore(IX[id], pos) });
   }
   return out.sort((a, b) => b.score - a.score || ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 }
 function snippet(id, q) {
-  const text = D.text[id], low = text.toLowerCase(), t = q.toLowerCase().split(/\s+/).filter(Boolean)[0] || "";
-  const i = low.indexOf(t); if (i < 0) return esc(P[id].sub + " · " + P[id].group);
-  const s = Math.max(0, i - 28), e = Math.min(text.length, i + t.length + 50);
-  return (s > 0 ? "…" : "") + esc(text.slice(s, i)) + "<mark>" + esc(text.slice(i, i + t.length)) + "</mark>" + esc(text.slice(i + t.length, e)) + (e < text.length ? "…" : "");
+  const fallback = esc(P[id].sub + " · " + P[id].group);
+  const text = D.text[id] || "";
+  const srcs = compiled(q).pos.filter(n => n.f === "any" || n.f === "body")
+    .map(n => n.ph ? n.v.split(" ").map(reEsc).join("\\s+") : [...noSp(n.v)].map(reEsc).join("\\s*"))
+    .filter(Boolean).sort((a, b) => b.length - a.length);
+  if (!srcs.length) return fallback;
+  const re = new RegExp(srcs.join("|"), "gi");
+  const m0 = re.exec(text); if (!m0) return fallback;
+  const i = m0.index, s = Math.max(0, i - 28), e = Math.min(text.length, i + m0[0].length + 60);
+  const part = text.slice(s, e); let h = "", last = 0, m;
+  re.lastIndex = 0;
+  while ((m = re.exec(part))) { h += esc(part.slice(last, m.index)) + "<mark>" + esc(m[0]) + "</mark>"; last = m.index + m[0].length; }
+  h += esc(part.slice(last));
+  return (s > 0 ? "…" : "") + h + (e < text.length ? "…" : "");
 }
 function renderSide() {
   const body = $("#sideBody");
   if (state.q) {
+    const { ast, adv } = compiled(state.q);
     const rs = searchIds(state.q);
-    body.innerHTML = `<div class="sect-h">검색 결과 ${rs.length}개</div>` + (rs.length ? rs.map(r => `<button type="button" class="result" data-id="${r.id}"><b>${r.id} ${esc(P[r.id].short)}</b><span>${snippet(r.id, state.q)}</span></button>`).join("") : '<div class="empty">찾는 상품이 없습니다. 다른 낱말로 검색해 보세요.</div>');
+    let h = `<div class="sect-h">검색 결과 ${rs.length}개${state.tags.size ? " · 선택한 태그 안에서" : ""}</div>`;
+    if (ast && adv) h += `<div class="qexpr"><b>검색식</b>${esc(qShow(ast))}</div>`;
+    if (!ast) h += '<div class="empty">검색식을 해석하지 못했습니다. 찾을 낱말을 넣어 주세요.</div>';
+    else h += rs.length ? rs.map(r => `<button type="button" class="result" data-id="${r.id}"><b>${r.id} ${esc(P[r.id].short)}</b><span>${snippet(r.id, state.q)}</span></button>`).join("") : '<div class="empty">찾는 상품이 없습니다. 다른 낱말이나 검색식으로 찾아 보세요.</div>';
+    body.innerHTML = h;
     return;
   }
   let h = "";
@@ -548,6 +687,10 @@ $("#sideBody").addEventListener("click", e => {
 let qT;
 $("#q").addEventListener("input", e => { clearTimeout(qT); qT = setTimeout(() => { state.q = e.target.value.trim(); $("#qClear").hidden = !state.q; renderSide(); }, 120); });
 $("#qClear").addEventListener("click", () => { $("#q").value = ""; state.q = ""; $("#qClear").hidden = true; renderSide(); $("#q").focus(); });
+function setQuery(v) { $("#q").value = v; state.q = v.trim(); $("#qClear").hidden = !state.q; renderSide(); $("#q").focus(); }
+$("#qHelpBtn").addEventListener("click", () => { const box = $("#qHelp"), open = box.hidden; box.hidden = !open; $("#qHelpBtn").setAttribute("aria-expanded", open); });
+$("#qHelp").addEventListener("click", e => { const b = e.target.closest("[data-q]"); if (b) setQuery(b.dataset.q); });
+$("#q").addEventListener("keydown", e => { if (e.key === "Escape" && !$("#qHelp").hidden) { $("#qHelp").hidden = true; $("#qHelpBtn").setAttribute("aria-expanded", "false"); } });
 document.addEventListener("keydown", e => {
   if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !$("#hub").hidden) { e.preventDefault(); if (!location.hash.startsWith("#/p") && location.hash !== "#/" && location.hash !== "") location.hash = "#/"; setTimeout(() => $("#q").focus(), 0); }
 });
