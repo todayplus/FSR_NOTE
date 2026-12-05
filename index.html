@@ -156,7 +156,7 @@ button{cursor:pointer}
 .home{overflow:auto;padding:24px clamp(16px,3vw,36px) 40px}
 .home h2{margin:0 0 4px;font-size:24px;letter-spacing:-.02em}
 .home .lead{margin:0 0 20px;color:var(--ink-3);font-size:14px}
-.cta-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.cta-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:22px}
 .cta{border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:16px 18px;text-align:left;display:grid;gap:4px;color:var(--ink)}
 .cta:hover{border-color:var(--accent)}
 .cta b{font-size:16px}
@@ -211,6 +211,112 @@ button{cursor:pointer}
 .tbl ul{margin:0;padding-left:16px}
 .tbl li{margin:2px 0}
 
+/* ---------- 고객혜택 뷰 ---------- */
+#v-benefits{overflow:auto;display:none}
+#v-benefits.on{display:block}
+.bn-wrap{padding:22px clamp(16px,3vw,36px) 48px;max-width:1200px;margin:0 auto}
+.bn-wrap h2{margin:0 0 2px;font-size:22px;letter-spacing:-.02em}
+.bn-src{margin:0;font-size:12.5px;color:var(--ink-3)}
+.bn-warn{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--warn-bg);color:var(--warn);font-size:13px;font-weight:600}
+.bn-tabs{display:flex;gap:4px;background:var(--sunk);padding:3px;border-radius:10px;margin:16px 0 14px;overflow-x:auto;scrollbar-width:none}
+.bn-tabs::-webkit-scrollbar{display:none}
+.bn-tabs button{flex:none;border:0;background:none;padding:7px 14px;border-radius:8px;font-weight:600;font-size:14px;color:var(--ink-2);white-space:nowrap}
+.bn-tabs button[aria-selected="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.bn-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.bn-card h3{margin:0 0 8px;font-size:15.5px}
+.bn-card ul{margin:0;padding-left:18px;font-size:14px}
+.bn-card li{margin:3px 0}
+.bn-mini{margin:8px 0 0;font-size:12.5px;color:var(--ink-3)}
+.bn-calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bn-calc .bn-card{margin:0}
+.bn-f{display:grid;gap:4px;margin-bottom:10px}
+.bn-f>span{font-size:13px;font-weight:600;color:var(--ink-2)}
+.bn-f .unit{display:flex;align-items:center;gap:8px}
+.bn-f input{width:100%;border:1px solid var(--line-2);background:var(--bg);border-radius:9px;padding:9px 11px;font-size:16px;font-variant-numeric:tabular-nums}
+.bn-f input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.bn-f em{font-style:normal;font-size:13px;color:var(--ink-3);white-space:nowrap;min-width:28px}
+.bn-f small{font-size:12px;color:var(--ink-3)}
+.bn-res{margin-top:12px}
+.bn-res-top{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.bn-k{font-size:12px;font-weight:700;color:var(--ink-3);letter-spacing:.04em}
+.gbig{display:inline-block;margin-top:2px;font-size:26px;font-weight:700;letter-spacing:-.02em;border-radius:12px;padding:4px 16px}
+.bn-sum{display:flex;gap:10px;flex-wrap:wrap;flex:1}
+.bn-sum>div{background:var(--sunk);border-radius:10px;padding:8px 12px;min-width:170px;flex:1}
+.bn-sum b{display:block;font-size:11.5px;color:var(--ink-3)}
+.bn-sum span{display:block;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.bn-sum small{display:block;font-size:11.5px;color:var(--ink-3)}
+.bn-why{margin:12px 0 0;font-size:14px}
+.bn-ladder{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.bn-ladder li{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);display:grid;gap:2px}
+.bn-ladder li b{font-size:13.5px}
+.bn-ladder li small{font-size:11.5px;color:var(--ink-3);line-height:1.4}
+.bn-ladder li.on{background:var(--accent-soft);border-color:var(--accent)}
+.bn-ladder li.cur{box-shadow:0 0 0 2px var(--accent) inset}
+.bn-next{margin:12px 0 0;font-size:14px;font-weight:600;color:var(--accent)}
+.bn-act{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.bn-rules{list-style:none!important;padding:0!important;display:grid;gap:8px}
+.bn-rules b{display:block;font-size:14px}
+.bn-rules li{font-size:13.5px;color:var(--ink-2)}
+.pg,.bn-pg{font-size:11.5px;color:var(--ink-3);font-weight:600}
+.bn-pg{margin-top:10px;text-align:right}
+.gbadge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap;vertical-align:1px}
+.g0{background:#dbeefa;color:#1b5e86}.g1{background:#d4f0ec;color:#0e6b62}.g2{background:#cfe3f3;color:#174f80}.g3{background:#0d2f4f;color:#ffffff}
+.bn-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.bn-chips .chip{font-size:14px;padding:6px 14px}
+.bn-gsum{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+.bn-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.bn-col{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.bn-col h3{margin:0;font-size:16px}
+.bn-col>.bn-mini{margin:0 0 6px}
+.bn-lv{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.bn-lvh{font-size:11.5px;font-weight:700;color:var(--ink-3);letter-spacing:.04em;margin-bottom:4px}
+.bn-lv ul{margin:0;padding-left:16px;font-size:13.5px}
+.bn-lv li{margin:3px 0}
+.bn-lv li.hl{font-weight:700}
+.bn-lv small{display:block;font-weight:400;font-size:12px;color:var(--ink-3)}
+.lnk{all:unset;cursor:pointer;color:var(--accent);text-decoration:underline;text-decoration-color:var(--accent-soft);text-underline-offset:3px}
+.lnk:hover{text-decoration-color:var(--accent)}
+.lnk:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.bn-svc.focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.bn-svh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.bn-prog{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.03em}
+.bn-svh h3{margin:2px 0 0;font-size:17px}
+.bn-gl{display:flex;gap:4px;flex-wrap:wrap}
+.bn-gl span{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px}
+.bn-gl span.off{background:var(--sunk);color:var(--ink-3);opacity:.55;text-decoration:line-through}
+.bn-sum1{margin:8px 0;font-size:14.5px}
+.bn-cond,.bn-subb{margin-top:10px;border-radius:10px;padding:10px 12px;font-size:13.5px}
+.bn-cond{background:var(--warn-bg);color:var(--warn)}
+.bn-subb{background:var(--sunk)}
+.bn-cond>b,.bn-subb>b{display:block;font-size:12.5px;margin-bottom:2px}
+.bn-cond ul,.bn-subb ul{font-size:13.5px}
+.bn-svc details{margin-top:8px;border-top:1px solid var(--line);padding-top:8px}
+.bn-svc summary{cursor:pointer;font-weight:600;font-size:14px}
+.bn-svc details p{margin:6px 0 0;font-size:13.5px;color:var(--ink-2)}
+.bn-tbl{overflow-x:auto;margin-top:10px;border:1px solid var(--line);border-radius:10px}
+.bn-tbl table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
+.bn-tbl th,.bn-tbl td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.bn-tbl th{background:var(--sunk);font-size:12px;color:var(--ink-3);white-space:nowrap}
+.bn-tbl tr:last-child td{border-bottom:0}
+.bn-tbl td:first-child{font-weight:700;white-space:nowrap}
+.bn-note.warn{border-color:var(--warn);background:var(--warn-bg)}
+.bn-note.warn h3,.bn-note.warn li{color:var(--warn)}
+.bn-must{margin-top:10px;background:var(--paper);border-radius:10px;padding:10px 12px;border:1px solid var(--warn)}
+.bn-must b{display:block;font-size:12.5px;margin-bottom:2px;color:var(--warn)}
+.bn-basis{display:grid;gap:8px}
+.bn-basis>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px;align-items:start;font-size:13.5px}
+.bn-basis .pills .pill{font-size:12.5px;padding:2px 9px}
+a.tel{color:var(--accent);font-weight:700;text-decoration:none;white-space:nowrap}
+.result .bsub{font-weight:500;font-size:12px;color:var(--ink-3);margin-left:4px}
+.bn-svc .bn-tbl td:nth-child(3),.bn-svc .bn-tbl td:last-child{white-space:nowrap}
+@media (max-width:860px){
+  .bn-calc,.bn-cols{grid-template-columns:minmax(0,1fr)}
+  .bn-ladder{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bn-basis>div{grid-template-columns:minmax(0,1fr);gap:4px}
+  .bn-wrap{padding-top:16px}
+  .bn-wrap h2{font-size:19px}
+}
+
 /* ---------- 하단 탭 (모바일) ---------- */
 .tabbar{display:none}
 
@@ -240,7 +346,7 @@ ol.steps li{margin:3px 0}
   .top{gap:8px;padding-left:12px;padding-right:12px}
   .nav, .hide-m{display:none!important}
   .brand small{display:none}
-  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
   .tabbar a, .tabbar button{display:grid;place-items:center;gap:2px;height:var(--tab);border:0;background:none;color:var(--ink-3);font-size:11.5px;font-weight:600;text-decoration:none;position:relative}
   .tabbar svg{width:22px;height:22px}
   .tabbar [aria-current="page"]{color:var(--accent)}
@@ -301,6 +407,7 @@ ol.steps li{margin:3px 0}
       <a href="#/" data-nav="products">상품</a>
       <a href="#/app" data-nav="app">상담설계</a>
       <a href="#/compare" data-nav="compare">비교<span class="cnt" data-cmpcnt hidden></span></a>
+      <a href="#/benefits" data-nav="benefits">혜택</a>
     </nav>
     <div class="grow"></div>
     <button class="icon-btn" type="button" id="installBtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg><span class="hide-m">앱 설치</span></button>
@@ -360,6 +467,10 @@ ol.steps li{margin:3px 0}
       <div class="frame-wrap" id="appWrap"></div>
     </section>
 
+    <section class="view" id="v-benefits" aria-label="고객혜택">
+      <div class="bn-wrap" id="bn"></div>
+    </section>
+
     <section class="view" id="v-compare" aria-label="상품 비교">
       <div class="cmp-wrap">
         <h2>상품 비교</h2>
@@ -374,6 +485,7 @@ ol.steps li{margin:3px 0}
     <a href="#/" data-nav="products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg>상품</a>
     <a href="#/app" data-nav="app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>상담설계</a>
     <a href="#/compare" data-nav="compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h5M16 16h5"/></svg>비교<span class="cnt" data-cmpcnt hidden></span></a>
+    <a href="#/benefits" data-nav="benefits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>혜택</a>
     <button type="button" id="setBtnM"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>설정</button>
   </nav>
 </div>
@@ -390,6 +502,9 @@ ol.steps li{margin:3px 0}
       <div class="row"><button class="btn primary" type="button" id="installBtn2" hidden>지금 설치</button></div>
       <ol class="steps" id="iosSteps" hidden><li>Safari에서 이 주소를 엽니다.</li><li>아래쪽 공유 버튼(□↑)을 누릅니다.</li><li>"홈 화면에 추가"를 누릅니다.</li></ol>
       <ol class="steps" id="andSteps" hidden><li>Chrome 오른쪽 위 ⋮ 메뉴를 누릅니다.</li><li>"홈 화면에 추가" 또는 "앱 설치"를 누릅니다.</li></ol></div>
+    <div class="set"><h3>자료 업데이트</h3><p>Claude가 만든 업데이트 파일(.json)을 고르면, 그 내용을 넣은 새 <b>index.html</b>을 지금 비밀번호 그대로 잠가 내려받습니다. 그 파일을 GitHub 저장소의 index.html과 바꿔 올리면 반영됩니다. 이 화면에도 바로 반영되지만, 새로고침하면 원래대로 돌아갑니다.</p>
+      <div class="row"><input type="file" id="updFile" accept=".json,application/json" hidden><button class="btn" type="button" id="updBtn">업데이트 파일 고르기</button></div>
+      <p class="err" id="updErr" role="alert"></p></div>
     <div class="set"><h3>비밀번호 변경</h3><p>새 비밀번호로 잠근 새 <b>index.html</b>을 만들어 내려받습니다. 그 파일을 GitHub에 올려 기존 파일을 바꾸면 새 비밀번호가 적용되고, 이전 비밀번호와 "이 기기 기억"은 모두 무효가 됩니다. PC에서 하시길 권합니다.</p>
       <form id="pwForm" autocomplete="off">
         <div class="field"><label for="np1">새 비밀번호 (10자 이상 권장)</label><input class="input" type="password" id="np1" autocomplete="new-password" minlength="8" required></div>
@@ -452,7 +567,7 @@ async function unlockWithPassword(pw) {
   return { dekRaw, ...(await openWithDek(dekRaw)) };
 }
 const VID = VAULT.data.iv;
-function remembered() { const r = store.get("remember", null); if (!r || r.vid !== VID || Date.now() > r.exp) return null; return r; }
+function remembered() { const r = store.get("remember", null); if (!r || (r.vid !== VID && !(r.vids || []).includes(VID)) || Date.now() > r.exp) return null; return r; }
 
 let GZ = null, DEK = null;
 async function boot() {
@@ -500,10 +615,10 @@ function start(data, gz, dekRaw) {
   state.cmp = state.cmp.filter(id => P[id]); state.fav = state.fav.filter(id => P[id]); state.recent = state.recent.filter(id => P[id]);
   $("#lock").hidden = true; $("#hub").hidden = false;
   $("#brandSub").textContent = `${D.products.length}종 · ${D.built}`;
-  window.FSRHub = { open: id => { if (P[id]) { state.fromApp = true; location.hash = "#/p/" + id; } } };
+  window.FSRHub = { open: id => { if (P[id]) { state.fromApp = true; location.hash = "#/p/" + id; } }, grade: k => { location.hash = "#/benefits/g/" + k; } };
   renderChips(); renderSide(); renderHome(); renderCompare(); updateCmpCount();
   route(); window.addEventListener("hashchange", route);
-  setupIdle(); setupSettings(); setupInstall();
+  setupIdle(); setupSettings(); setupInstall(); setupUpdate();
 }
 
 /* 태그 칩 */
@@ -592,7 +707,7 @@ function qShow(n) {
   if (n.t === "not") return "NOT " + (n.x.t === "term" || n.x.t === "not" ? qShow(n.x) : "(" + qShow(n.x) + ")");
   return n.a.map(x => x.t === "or" || x.t === "and" ? "(" + qShow(x) + ")" : qShow(x)).join(n.t === "and" ? " AND " : " OR ");
 }
-let IX = null, QC = { q: null };
+let IX = null, BIX = [], QC = { q: null };
 function buildIndex() {
   IX = {};
   const mk = s => { const v = normSp(s); return { s: v, ns: noSp(v) }; };
@@ -602,6 +717,30 @@ function buildIndex() {
     IX[id] = { name: mk(p.name + " " + p.short), cat: mk(p.group + " " + p.sub), tag: mk(tagsTxt), body: mk(D.text[id] || ""), no: id,
       head: mk([id, p.name, p.short, p.group, p.sub, tagsTxt].join(" ")) };
   }
+  BIX = [];
+  const b = D.benefits; if (!b) return;
+  const add = (go, title, sub, prog, grades, text) => {
+    const gt = grades.map(gLabel).join(" ");
+    BIX.push({ go, title, sub, text, ix: { name: mk(title), cat: mk(prog + " 혜택 " + gt), tag: mk(gt), body: mk(text), no: "", head: mk([title, prog, "혜택", sub, gt].join(" ")) } });
+  };
+  for (const s of b.services) {
+    const text = [s.summary, ...(s.points || []), ...(s.conditions || []), ...(s.transfer || []), ...(s.how || []),
+      ...(s.faq || []).flatMap(f => [f.q, f.a]), ...(s.table ? s.table.rows.flat() : [])].join(" ");
+    add("#/benefits/s/" + s.id, s.name, progLabel(s.program) + " · " + gRange(s.grades), progLabel(s.program), s.grades, text);
+  }
+  for (const pg of b.programs) GKEYS.forEach((gk, gi) => {
+    for (const it of ((b.catalog[pg.key] || {})[gk] || [])) {
+      if (it.ref) continue;
+      add("#/benefits/g/" + gk, it.n, pg.label + " · " + gRange([gk]), pg.label, GKEYS.slice(gi), [it.n, it.sub || ""].join(" "));
+    }
+  });
+  for (const n of b.notices) add("#/benefits/n", n.title, "꼭 안내할 것", "", [], [...n.items, ...(n.must || [])].join(" "));
+}
+function searchBenefits(q) {
+  const { ast, pos } = compiled(q); if (!ast || !D.benefits) return [];
+  if (!IX) buildIndex();
+  return BIX.map((e, i) => ({ e, i })).filter(r => qEval(r.e.ix, ast)).map(r => ({ e: r.e, i: r.i, score: qScore(r.e.ix, pos) }))
+    .sort((a, b) => b.score - a.score || a.i - b.i);
 }
 function qHit(ix, n) {
   if (n.f === "no") return ix.no === (/^\d$/.test(n.v) ? "0" + n.v : n.v);
@@ -633,9 +772,8 @@ function searchIds(q) {
   }
   return out.sort((a, b) => b.score - a.score || ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 }
-function snippet(id, q) {
-  const fallback = esc(P[id].sub + " · " + P[id].group);
-  const text = D.text[id] || "";
+function snippet(id, q) { return snippetText(D.text[id] || "", q, esc(P[id].sub + " · " + P[id].group)); }
+function snippetText(text, q, fallback) {
   const srcs = compiled(q).pos.filter(n => n.f === "any" || n.f === "body")
     .map(n => n.ph ? n.v.split(" ").map(reEsc).join("\\s+") : [...noSp(n.v)].map(reEsc).join("\\s*"))
     .filter(Boolean).sort((a, b) => b.length - a.length);
@@ -654,10 +792,14 @@ function renderSide() {
   if (state.q) {
     const { ast, adv } = compiled(state.q);
     const rs = searchIds(state.q);
-    let h = `<div class="sect-h">검색 결과 ${rs.length}개${state.tags.size ? " · 선택한 태그 안에서" : ""}</div>`;
+    const bres = state.tags.size ? [] : searchBenefits(state.q);
+    let h = `<div class="sect-h">${D.benefits ? "상품" : "검색 결과"} ${rs.length}개${state.tags.size ? " · 선택한 태그 안에서" : ""}</div>`;
     if (ast && adv) h += `<div class="qexpr"><b>검색식</b>${esc(qShow(ast))}</div>`;
     if (!ast) h += '<div class="empty">검색식을 해석하지 못했습니다. 찾을 낱말을 넣어 주세요.</div>';
-    else h += rs.length ? rs.map(r => `<button type="button" class="result" data-id="${r.id}"><b>${r.id} ${esc(P[r.id].short)}</b><span>${snippet(r.id, state.q)}</span></button>`).join("") : '<div class="empty">찾는 상품이 없습니다. 다른 낱말이나 검색식으로 찾아 보세요.</div>';
+    else {
+      h += rs.length ? rs.map(r => `<button type="button" class="result" data-id="${r.id}"><b>${r.id} ${esc(P[r.id].short)}</b><span>${snippet(r.id, state.q)}</span></button>`).join("") : (bres.length ? '<div class="empty" style="padding:10px 14px">찾는 상품이 없습니다.</div>' : '<div class="empty">찾는 상품이 없습니다. 다른 낱말이나 검색식으로 찾아 보세요.</div>');
+      if (bres.length) h += `<div class="sect-h">고객혜택 ${bres.length}개</div>` + bres.map(r => `<button type="button" class="result" data-go="${r.e.go}"><b>${esc(r.e.title)}<span class="bsub">${esc(r.e.sub)}</span></b><span>${snippetText(r.e.text, state.q, esc(r.e.sub))}</span></button>`).join("");
+    }
     body.innerHTML = h;
     return;
   }
@@ -682,6 +824,7 @@ function renderSide() {
 $("#sideBody").addEventListener("click", e => {
   const g = e.target.closest(".grp>button");
   if (g) { const el = g.parentElement, open = el.dataset.open !== "true"; el.dataset.open = open; g.setAttribute("aria-expanded", open); const m = store.get("open", {}); m[el.dataset.g] = open; store.set("open", m); return; }
+  const gl = e.target.closest("[data-go]"); if (gl) { go(gl.dataset.go); return; }
   const b = e.target.closest("[data-id]"); if (b) { state.fromApp = false; location.hash = "#/p/" + b.dataset.id; }
 });
 let qT;
@@ -700,7 +843,8 @@ function renderHome() {
   const pill = id => `<button type="button" class="pill" data-id="${id}"><span class="no">${id}</span>${esc(P[id].short)}</button>`;
   let h = `<h2>무엇을 볼까요?</h2><p class="lead">왼쪽 분류에서 상품을 고르거나, 고객 정보를 넣어 추천을 받아 보세요.</p>
     <div class="cta-row"><button type="button" class="cta main" data-go="#/app"><b>상담 설계 시작</b><span>고객 상황 입력 → Top 5 추천 · 월 납입 시나리오</span></button>
-    <button type="button" class="cta" data-go="#/compare"><b>상품 비교</b><span>최대 3개 상품의 조건을 나란히</span></button></div>`;
+    <button type="button" class="cta" data-go="#/compare"><b>상품 비교</b><span>최대 3개 상품의 조건을 나란히</span></button>
+    <button type="button" class="cta" data-go="#/benefits/c"><b>고객혜택 등급</b><span>360Health·Future·Biz 등급 계산 · 서비스 안내</span></button></div>`;
   if (state.fav.length) h += `<h3>즐겨찾기</h3><div class="pills">${state.fav.map(pill).join("")}</div>`;
   if (state.recent.length) h += `<h3>최근 본 상품</h3><div class="pills">${state.recent.slice(0, 8).map(pill).join("")}</div>`;
   h += `<h3>분류별 상품</h3><div class="cat-grid">${D.groups.map(g => `<div class="cat"><h4><i style="background:${g.color}"></i>${esc(g.label)}<small>${g.subs.reduce((a, s) => a + s.ids.length, 0)}종</small></h4>${g.subs.map(s => `<div class="s">${esc(s.label)}</div><div class="pills">${s.ids.map(pill).join("")}</div>`).join("")}</div>`).join("")}</div>`;
@@ -804,18 +948,141 @@ $("#cmpTbl").addEventListener("click", e => {
   const r = e.target.closest("[data-rm]"); if (r) { state.cmp = state.cmp.filter(x => x !== r.dataset.rm); store.set("cmp", state.cmp); updateCmpCount(); renderCompare(); }
 });
 
+/* 고객혜택 (360Health · 360Future · 360Biz) — 자료는 D.benefits (자료 업데이트 또는 빌드로 넣음) */
+const GKEYS = ["basic", "standard", "family", "premium"];
+const BN_TABS = [["c", "등급 계산"], ["g", "등급별 서비스"], ["s", "서비스 상세"], ["n", "꼭 안내할 것"], ["j", "가입·조회"]];
+const bn = { tab: "c", grade: "standard", prog: "all", focus: null, calc: { p: "", pu: "", va: "", s: "", su: "" } };
+const gIdx = k => GKEYS.indexOf(k);
+const gLabel = k => ((D && D.benefits && D.benefits.grades.find(g => g.key === k)) || {}).label || k;
+const gRange = gs => { if (!gs.length) return ""; const i = Math.min(...gs.map(gIdx)); return i === 0 ? "전 등급" : i === 3 ? "프리미엄" : gLabel(GKEYS[i]) + " 이상"; };
+const progLabel = k => ((D && D.benefits && D.benefits.programs.find(p => p.key === k)) || {}).label || k;
+const wonK = v => { v = Math.round(v || 0); if (v >= 1e8) { const e = Math.floor(v / 1e8), m = Math.round((v % 1e8) / 1e4); return `${e}억${m ? " " + m.toLocaleString("ko-KR") + "만" : ""}원`; } if (v >= 1e4) return Math.round(v / 1e4).toLocaleString("ko-KR") + "만원"; return v.toLocaleString("ko-KR") + "원"; };
+const telify = s => esc(s).replace(/(\d{2,4}-\d{3,4}-\d{4})/g, '<a class="tel" href="tel:$1">$1</a>');
+const ulOf = a => `<ul>${a.map(x => `<li>${telify(x)}</li>`).join("")}</ul>`;
+
+function showBenefits(h) {
+  const m = h.match(/^#\/benefits(?:\/(\w)(?:\/([\w-]+))?)?$/) || [];
+  if (m[1] && BN_TABS.some(t => t[0] === m[1])) bn.tab = m[1];
+  if (m[1] === "g" && GKEYS.includes(m[2])) bn.grade = m[2];
+  bn.focus = m[1] === "s" && m[2] ? m[2] : null;
+  if (bn.focus && D.benefits) { const sv = D.benefits.services.find(s => s.id === bn.focus); if (sv && bn.prog !== "all" && bn.prog !== sv.program) bn.prog = "all"; }
+  renderBenefits();
+  document.title = "고객혜택 · FSR 노트";
+}
+function renderBenefits() {
+  const el = $("#bn"), b = D.benefits;
+  if (!b) { el.innerHTML = `<h2>고객혜택 프로그램</h2><div class="empty">혜택 자료가 아직 들어 있지 않습니다.<br>설정 › 자료 업데이트에서 업데이트 파일을 적용하세요.</div>`; return; }
+  const expired = b.valid_until && Date.now() > new Date(b.valid_until + "T23:59:59+09:00").getTime();
+  el.innerHTML = `<h2>${esc(b.title)}</h2><p class="bn-src">${esc(b.source)} · ${esc(b.date)} · ${esc(b.approval)}</p>
+    <div class="bn-warn">${esc(b.internal_note)}</div>${expired ? `<div class="bn-warn">자료 유효기간(${esc(b.valid_until)})이 지났습니다. 개정판이 나왔는지 확인하세요.</div>` : ""}
+    <div class="bn-tabs" role="tablist">${BN_TABS.map(([k, l]) => `<button type="button" role="tab" data-bt="${k}" aria-selected="${bn.tab === k}">${l}</button>`).join("")}</div>
+    <div id="bnBody">${({ c: bnCalcHTML, g: bnGradeHTML, s: bnSvcHTML, n: bnNoticeHTML, j: bnJoinHTML })[bn.tab](b)}</div>`;
+  if (bn.tab === "c") bnCalcUpdate();
+  const card = bn.focus && document.getElementById("bn-s-" + bn.focus);
+  if (card) { card.classList.add("focus"); card.scrollIntoView({ block: "start" }); } else $("#v-benefits").scrollTop = 0;
+}
+
+function bnCalcHTML(b) {
+  const f = (k, label, unit, hint) => `<label class="bn-f"><span>${label}</span><div class="unit"><input type="number" inputmode="decimal" min="0" data-bc="${k}" value="${esc(bn.calc[k])}" placeholder="0"><em>${unit}</em></div>${hint ? `<small>${esc(hint)}</small>` : ""}</label>`;
+  const basisRow = k => { const ids = (b.basis[k] || []).filter(id => P[id]); return ids.length ? `<div><b>${esc(b.basis_labels[k])}</b><div class="pills">${ids.map(id => `<button type="button" class="pill" data-pid="${id}"><span class="no">${id}</span>${esc(P[id].short)}</button>`).join("")}</div></div>` : ""; };
+  return `<div class="bn-calc"><div class="bn-card"><h3>보장성 · 주계약 가입금액</h3>
+      ${f("p", "원화 상품 가입금액 합산", "만원", "2019.4.1 이후 판매 상품, 특약 제외")}
+      ${f("pu", "달러 상품 가입금액 합산", "달러", "1달러 = 1,000원으로 환산")}
+      ${f("va", "변액연금 사망보장형 월보험료", "만원", "보험료 × 200을 보장성 가입금액으로 환산")}</div>
+    <div class="bn-card"><h3>저축성 · 월납보험료</h3>
+      ${f("s", "원화 월납보험료 합산", "만원", "동행(Plus) VA 고도재해보장형 · 세이프초이스 · 오로지 연금 (일시납 제외)")}
+      ${f("su", "달러 월납보험료 합산", "달러", "1달러 = 1,000원으로 환산")}
+      <p class="bn-mini">피보험자 기준으로 합산합니다. 기존 계약 합산액은 MetDo·esMAP › 고객관리 › 계약정보 › 360Health/Future/Biz에서 확인할 수 있습니다.</p></div></div>
+    <div class="bn-card bn-res" id="bnRes"></div>
+    <div class="bn-card"><h3>합산 규칙 (Agent Check Point)</h3><ul class="bn-rules">${b.rules.map(r => `<li><b>${esc(r.t)}</b>${esc(r.d)} <span class="pg">${esc(r.p)}</span></li>`).join("")}</ul></div>
+    <div class="bn-card"><h3>이 노트의 상품별 합산 방식</h3><div class="bn-basis">${Object.keys(b.basis_labels).map(basisRow).join("")}</div>${(b.basis_notes || []).length ? `<p class="bn-mini">${b.basis_notes.map(esc).join("<br>")}</p>` : ""}</div>`;
+}
+function bnCalcUpdate() {
+  const b = D.benefits, box = $("#bnRes"); if (!box) return;
+  const n = k => { const v = parseFloat(bn.calc[k]); return isFinite(v) && v > 0 ? v : 0; };
+  const prot = n("p") * 1e4 + n("pu") * 1000 + n("va") * 1e4 * 200, sav = n("s") * 1e4 + n("su") * 1000;
+  const G = b.grades; let gp = 0, gs = 0;
+  G.forEach((g, i) => { if (!i) return; if (g.protection && prot >= g.protection) gp = i; if (g.savings && sav >= g.savings) gs = i; });
+  const gi = Math.max(gp, gs), g = G[gi];
+  const parts = [n("p") ? `원화 ${wonK(n("p") * 1e4)}` : "", n("pu") ? `달러 ${n("pu").toLocaleString("en-US")}달러 → ${wonK(n("pu") * 1000)}` : "", n("va") ? `변액연금 사망보장형 ${wonK(n("va") * 1e4)} × 200 → ${wonK(n("va") * 1e4 * 200)}` : ""].filter(Boolean);
+  const why = !prot && !sav ? "금액을 넣으면 예상 등급을 계산합니다. 금액이 없어도 MetLife ONE 앱 '혜택'에 가입하면 베이직입니다."
+    : gi === 0 ? "스탠다드 기준(보장성 5천만원 · 저축성 월 50만원)에 못 미쳐 베이직입니다 (MetLife ONE 앱 '혜택' 가입 시)."
+    : `${gp >= gs ? `보장성 ${wonK(prot)}` : `저축성 월 ${wonK(sav)}`} 기준으로 ${g.label} 등급입니다.`;
+  let next = "가장 높은 등급입니다.";
+  if (gi < G.length - 1) { const nx = G[gi + 1], a = [`보장성 가입금액 ${wonK(Math.max(nx.protection - prot, 0))}`]; if (nx.savings) a.push(`저축성 월납 ${wonK(Math.max(nx.savings - sav, 0))}`); next = `${nx.label}까지: ${a.join(" 더, 또는 ")} 더`; }
+  const thr = x => [x.protection ? `보장성 ${wonK(x.protection)}` : "", x.savings ? `저축성 월 ${wonK(x.savings)}` : ""].filter(Boolean).join(" · ") || "ONE 앱 '혜택' 가입";
+  box.innerHTML = `<div class="bn-res-top"><div><div class="bn-k">예상 등급</div><div class="gbig g${gi}">${esc(g.label)}</div></div>
+    <div class="bn-sum"><div><b>보장성 환산 합계</b><span>${wonK(prot)}</span><small>${esc(parts.join(" + ") || "—")}</small></div><div><b>저축성 월납 합계</b><span>${wonK(sav)}/월</span><small>${n("su") ? `달러 ${n("su").toLocaleString("en-US")}달러 → ${wonK(n("su") * 1000)}` : "&nbsp;"}</small></div></div></div>
+    <p class="bn-why">${esc(why)}</p>
+    <ol class="bn-ladder">${G.map((x, i) => `<li class="${i <= gi ? "on" : ""} ${i === gi ? "cur" : ""}"><b>${esc(x.label)}</b><small>${esc(thr(x))}</small></li>`).join("")}</ol>
+    <p class="bn-next">${esc(next)}</p>
+    <div class="bn-act"><button type="button" class="btn" data-bg="${g.key}">${esc(g.label)} 등급에서 받는 서비스 보기</button></div>`;
+}
+
+function bnGradeHTML(b) {
+  const gi = gIdx(bn.grade), g = b.grades[gi];
+  const count = b.programs.reduce((a, p) => a + GKEYS.slice(0, gi + 1).reduce((x, k) => x + ((b.catalog[p.key] || {})[k] || []).length, 0), 0);
+  let h = `<div class="bn-chips" role="group" aria-label="등급 고르기">${b.grades.map((x, i) => `<button type="button" class="chip" data-bg="${x.key}" aria-pressed="${x.key === bn.grade}">${esc(x.label)}</button>`).join("")}</div>
+    <div class="bn-card bn-gsum"><span class="gbadge g${gi}">${esc(g.label)}</span><span>${esc(g.rule)}</span><span class="bn-mini" style="margin:0">하위 등급 서비스 포함 ${count}개 항목</span></div><div class="bn-cols">`;
+  for (const p of b.programs) {
+    let col = `<div class="bn-col"><h3>${esc(p.label)}</h3><p class="bn-mini">${esc(p.tagline)}</p>`, any = false;
+    for (let i = gi; i >= 0; i--) {
+      const items = (b.catalog[p.key] || {})[GKEYS[i]] || []; if (!items.length) continue; any = true;
+      const head = i === 0 ? "베이직 (전 등급)" : i === gi ? `${gLabel(GKEYS[i])}에서 추가` : `${gLabel(GKEYS[i])}부터`;
+      col += `<div class="bn-lv"><div class="bn-lvh">${esc(head)}</div><ul>${items.map(it => `<li class="${it.hl ? "hl" : ""}">${it.ref ? `<button type="button" class="lnk" data-bs="${it.ref}">${esc(it.n)}</button>` : esc(it.n)}${it.sub ? `<small>${esc(it.sub)}</small>` : ""}</li>`).join("")}</ul></div>`;
+    }
+    h += col + (any ? "" : `<p class="bn-mini">이 등급에서 받는 서비스가 없습니다.</p>`) + `</div>`;
+  }
+  return h + `</div><div class="bn-card" style="margin-top:12px"><h3>교육자료 각주</h3>${ulOf(b.grade_footnotes)}<p class="bn-mini">밑줄 친 항목을 누르면 서비스 상세로 갑니다. 교육자료 p.3 기준.</p></div>`;
+}
+
+function bnSvcHTML(b) {
+  const gl = gs => `<div class="bn-gl">${GKEYS.map((k, i) => `<span class="${gs.includes(k) ? "g" + i : "off"}">${esc(gLabel(k))}</span>`).join("")}</div>`;
+  const tbl = t => `<div class="bn-tbl"><table><thead><tr>${t.head.map(x => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const list = b.services.filter(s => bn.prog === "all" || s.program === bn.prog);
+  return `<div class="bn-chips" role="group" aria-label="프로그램 고르기"><button type="button" class="chip" data-bp="all" aria-pressed="${bn.prog === "all"}">전체 ${b.services.length}</button>${b.programs.map(p => `<button type="button" class="chip" data-bp="${p.key}" aria-pressed="${bn.prog === p.key}">${esc(p.label)}</button>`).join("")}</div>` +
+    list.map(s => `<article class="bn-card bn-svc" id="bn-s-${s.id}"><div class="bn-svh"><div><div class="bn-prog">${esc(progLabel(s.program))}${s.tag ? " · " + esc(s.tag) : ""}</div><h3>${esc(s.name)}</h3></div>${gl(s.grades)}</div>
+      <p class="bn-sum1">${esc(s.summary)}</p>${(s.points || []).length ? ulOf(s.points) : ""}${s.table ? tbl(s.table) : ""}
+      ${(s.conditions || []).length ? `<div class="bn-cond"><b>조건 · 제외</b>${ulOf(s.conditions)}</div>` : ""}
+      ${(s.transfer || []).length ? `<div class="bn-subb"><b>가족 양도</b>${ulOf(s.transfer)}</div>` : ""}
+      ${(s.how || []).length ? `<div class="bn-subb"><b>이용 방법</b>${ulOf(s.how)}</div>` : ""}
+      ${(s.faq || []).map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("")}
+      <div class="bn-pg">교육자료 ${esc(s.p)}</div></article>`).join("");
+}
+function bnNoticeHTML(b) {
+  return b.notices.map(n => `<div class="bn-card bn-note ${n.level === "warn" ? "warn" : ""}"><h3>${esc(n.title)}</h3>${ulOf(n.items)}
+    ${(n.must || []).length ? `<div class="bn-must"><b>반드시 안내할 것</b>${ulOf(n.must)}</div>` : ""}<div class="bn-pg">교육자료 ${esc(n.p)}</div></div>`).join("");
+}
+function bnJoinHTML(b) {
+  const j = b.join;
+  return `<div class="bn-card"><h3>고객 '혜택' 가입하기</h3><ol class="steps">${j.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol><h3 style="margin-top:12px">영업 활용 TIP</h3>${ulOf(j.tips)}<div class="bn-pg">교육자료 ${esc(j.p)}</div></div>
+    <div class="bn-card"><h3>등급·가입 여부 조회</h3><div class="bn-tbl"><table><thead><tr><th>시스템</th><th>메뉴</th><th>확인할 수 있는 것</th></tr></thead><tbody>${b.lookup.map(l => `<tr><td>${esc(l.sys)}</td><td>${esc(l.path)}</td><td>${esc(l.what)}</td></tr>`).join("")}</tbody></table></div></div>
+    <div class="bn-card"><h3>연락처</h3><div class="bn-tbl"><table><thead><tr><th>창구</th><th>전화</th><th>용도</th></tr></thead><tbody>${b.contacts.map(c => `<tr><td>${esc(c.name)}</td><td><a class="tel" href="tel:${esc(c.tel)}">${esc(c.tel)}</a></td><td>${esc(c.use)}</td></tr>`).join("")}</tbody></table></div></div>
+    <div class="bn-card"><h3>더 자세히 보려면</h3>${ulOf(b.more.map(m => `${m.where} › ${m.path}`))}</div>`;
+}
+$("#bn").addEventListener("click", e => {
+  const t = e.target.closest("[data-bt]"); if (t) { go("#/benefits/" + t.dataset.bt + (t.dataset.bt === "g" ? "/" + bn.grade : "")); return; }
+  const g = e.target.closest("[data-bg]"); if (g) { go("#/benefits/g/" + g.dataset.bg); return; }
+  const s = e.target.closest("[data-bs]"); if (s) { go("#/benefits/s/" + s.dataset.bs); return; }
+  const p = e.target.closest("[data-bp]"); if (p) { bn.prog = p.dataset.bp; bn.focus = null; renderBenefits(); return; }
+  const pid = e.target.closest("[data-pid]"); if (pid) { state.fromApp = false; location.hash = "#/p/" + pid.dataset.pid; }
+});
+$("#bn").addEventListener("input", e => { const f = e.target.closest("[data-bc]"); if (f) { bn.calc[f.dataset.bc] = f.value; bnCalcUpdate(); } });
+
 /* 라우팅 */
 function route() {
   const h = location.hash || "#/";
   let view = "products";
-  if (h === "#/app") view = "app"; else if (h === "#/compare") view = "compare";
+  if (h === "#/app") view = "app"; else if (h === "#/compare") view = "compare"; else if (h.startsWith("#/benefits")) view = "benefits";
   $$(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + view));
   $$("[data-nav]").forEach(a => a.toggleAttribute("aria-current", false));
   $$(`[data-nav="${view}"]`).forEach(a => a.setAttribute("aria-current", "page"));
   if (view === "products") { const m = h.match(/^#\/p\/(\d{2})$/); m ? showProduct(m[1]) : showHome(); }
   else if (view === "app") showApp();
+  else if (view === "benefits") showBenefits(h);
   else { renderCompare(); document.title = "비교 · FSR 노트"; }
 }
+function go(h) { if (location.hash === h) route(); else location.hash = h; }
 $("#brandBtn").addEventListener("click", () => { state.fromApp = false; location.hash = "#/"; });
 $("#lockBtn").addEventListener("click", lockNow);
 
@@ -871,6 +1138,44 @@ function setupSettings() {
       err.innerHTML = '<span class="ok">새 index.html을 내려받았습니다. GitHub 저장소의 index.html을 이 파일로 바꿔 올리면 새 비밀번호가 적용됩니다.</span>';
     } catch (x) { err.textContent = "만들지 못했습니다: " + x.message; }
     btn.disabled = false; btn.textContent = "새 index.html 만들기";
+  });
+}
+/* 자료 업데이트: 업데이트 파일(kind: fsrhub-update)의 benefits·app을 지금 데이터에 넣고,
+   같은 데이터 키(DEK)로 다시 암호화해 새 index.html을 만든다. 비밀번호와 감싼 키(wk)는 그대로라 비밀번호가 바뀌지 않는다. */
+async function buildUpdated(upd) {
+  if (!upd || upd.kind !== "fsrhub-update") throw new Error("FSR 노트 업데이트 파일이 아닙니다");
+  if (typeof CompressionStream === "undefined") throw new Error("이 브라우저에서는 만들 수 없습니다. 최신 Chrome·Edge·Safari를 쓰세요");
+  const data = Object.assign({}, D), done = [];
+  if (upd.benefits) { if (upd.benefits.kind !== "fsr-benefits") throw new Error("혜택 자료 형식이 다릅니다"); data.benefits = upd.benefits; done.push(`고객혜택 자료(${upd.benefits.date})`); }
+  if (typeof upd.app === "string") { if (!/FSREngine/.test(upd.app)) throw new Error("상담설계 화면 형식이 다릅니다"); data.app = upd.app; done.push("상담설계 화면"); }
+  if (upd.built) data.built = upd.built;
+  if (!done.length) throw new Error("넣을 내용이 없는 파일입니다");
+  const gz = new Uint8Array(await new Response(new Blob([enc.encode(JSON.stringify(data))]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer());
+  const dek = await subtle.importKey("raw", DEK, "AES-GCM", false, ["encrypt"]);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await subtle.encrypt({ name: "AES-GCM", iv }, dek, gz));
+  const v = { v: VAULT.v, built: data.built, kdf: VAULT.kdf, wk: VAULT.wk, data: { iv: b64e(iv), ct: b64e(ct) } };
+  const i = SRC.indexOf(VAULT_TEXT); if (i < 0) throw new Error("원본을 찾지 못했습니다");
+  return { html: SRC.slice(0, i) + JSON.stringify(v) + SRC.slice(i + VAULT_TEXT.length), data, gz, vid: v.data.iv, done };
+}
+function setupUpdate() {
+  const err = $("#updErr");
+  $("#updBtn").addEventListener("click", () => { err.textContent = ""; $("#updFile").value = ""; $("#updFile").click(); });
+  $("#updFile").addEventListener("change", async e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    const btn = $("#updBtn"); btn.disabled = true; btn.textContent = "만드는 중…"; err.textContent = "";
+    try {
+      const r = await buildUpdated(JSON.parse(await f.text()));
+      const url = URL.createObjectURL(new Blob([r.html], { type: "text/html" }));
+      const link = document.createElement("a"); link.href = url; link.download = "index.html"; document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      const rem = remembered(); if (rem) store.set("remember", Object.assign({}, rem, { vids: [...(rem.vids || []), r.vid].slice(-5) }));
+      D = r.data; GZ = r.gz; IX = null; QC = { q: null };
+      if (appFrame) { appFrame.remove(); appFrame = null; if (location.hash === "#/app") showApp(); }
+      renderSide(); renderHome(); if (location.hash.startsWith("#/benefits")) renderBenefits();
+      err.innerHTML = `<span class="ok">새 index.html을 내려받았습니다 (${esc(r.done.join(", "))}). GitHub 저장소의 index.html을 이 파일로 바꿔 올리면 반영됩니다. 비밀번호는 그대로입니다.</span>`;
+    } catch (x) { err.textContent = "만들지 못했습니다: " + x.message; }
+    btn.disabled = false; btn.textContent = "업데이트 파일 고르기";
   });
 }
 async function rekey(pw) {
